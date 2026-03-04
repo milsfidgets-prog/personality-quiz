@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Personality Quiz</title>
+  <style>
+    body {
+      text-align: center;
+      font-family: Arial;
+      background: linear-gradient(-45deg, #ffadad, #ffd6a5, #fdffb6, #caffbf);
+      background-size: 400% 400%;
+      animation: gradient 10s ease infinite;
+      padding: 40px;
+    }
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+    .quiz {
+      background: white;
+      padding: 25px;
+      border-radius: 25px;
+      display: inline-block;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      max-width: 450px;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border-radius: 15px;
+      border: none;
+      background: #ff6b6b;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🦊 Which Animal Are You?</h1>
+
+<div class="quiz">
+  <p>Pick a favorite activity:</p>
+  <select id="question1">
+    <option value="dog">Playing Outside</option>
+    <option value="cat">Napping</option>
+    <option value="owl">Reading/Thinking</option>
+    <option value="dolphin">Swimming/Fun</option>
+  </select>
+
+  <p>Pick a snack:</p>
+  <select id="question2">
+    <option value="dog">Bone-shaped Treats</option>
+    <option value="cat">Fish</option>
+    <option value="owl">Nuts</option>
+    <option value="dolphin">Fruits</option>
+  </select>
+
+  <p>Pick a color:</p>
+  <select id="question3">
+    <option value="dog">Brown</option>
+    <option value="cat">Gray</option>
+    <option value="owl">Blue</option>
+    <option value="dolphin">Teal</option>
+  </select>
+
+  <button onclick="calculatePersonality()">Find Out!</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculatePersonality() {
+  const answers = [
+    document.getElementById('question1').value,
+    document.getElementById('question2').value,
+    document.getElementById('question3').value
+  ];
+
+  const counts = {};
+  answers.forEach(ans => counts[ans] = (counts[ans] || 0) + 1);
+
+  let max = 0;
+  let personality = '';
+  for (let animal in counts) {
+    if (counts[animal] > max) {
+      max = counts[animal];
+      personality = animal;
+    }
+  }
+
+  const messages = {
+    dog: "🐶 You are loyal, energetic, and fun-loving like a Dog!",
+    cat: "🐱 You are independent, curious, and relaxed like a Cat!",
+    owl: "🦉 You are wise, thoughtful, and observant like an Owl!",
+    dolphin: "🐬 You are playful, social, and smart like a Dolphin!"
+  };
+
+  document.getElementById('result').innerText = messages[personality];
+}
+</script>
+
+</body>
+</html>
